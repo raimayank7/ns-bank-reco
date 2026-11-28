@@ -2,7 +2,7 @@
  "id": "/",
  "name": "Nivesh Sahayak Bank Reconciliation",
  "short_name": "NS Bank Reconciliation",
- "description": "Free bank reconciliation: match bank statement with books",
+ "description": "Free bank reconciliation: bank statement and Tally, Busy or Excel ledger",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",

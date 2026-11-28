@@ -1,0 +1,19 @@
+/* bank-reco: From two files (brfiles.js) */
+.rf-drops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 18px}
+@media (max-width:720px){.rf-drops{grid-template-columns:minmax(0,1fr)}}
+.rf-drop{border:2px dashed var(--line);border-radius:14px;padding:14px 16px;background:var(--surface2);min-width:0;transition:border-color .15s,background .15s}
+.rf-drop.has{border-style:solid}
+.rf-drop.over{border-color:var(--accent,#0E746A);background:var(--surface)}
+.rf-drop h3{margin:0 0 4px;font-size:1.05rem}
+.rf-drop .hint{margin:0 0 10px}
+.rf-drop .rf-ok{margin:10px 0 6px;overflow-wrap:anywhere}
+.rf-drop .f{margin:8px 0}
+.rf-drop .f input,.rf-drop .f select{max-width:100%}
+.rf-or{font-size:.9rem}
+.rf-busy{padding:8px 12px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);font-weight:600}
+.rf-cols,.rf-skip,.rf-old{margin:8px 0}
+.rf-skip ul{margin:6px 0;padding-left:20px;max-height:220px;overflow:auto;font-size:.9rem}
+.rf-hand{max-height:50vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:8px 0;padding-right:4px}
+.rf-hand .chk{overflow-wrap:anywhere}
+.rf-sum{font-weight:600}
+.rf-steps li{margin:4px 0}

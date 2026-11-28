@@ -12,13 +12,22 @@
   function bankAcct() { var L = NSB.banks ? NSB.banks() : []; if (!L.some(function (x) { return x.k === acct; })) acct = 'bank'; return acct; }
   /* ST = { name, rows, map, header, lines, from, to, bank } (rows kept so the columns can be changed) */
 
-  function route() { cur = location.hash.slice(1) === 'saved' ? 'saved' : 'home'; show(true); }
+  function where() { var h = location.hash.slice(1); cur = h === 'saved' ? 'saved' : h === 'files' ? 'files' : 'home'; }
+  function route() { where(); show(true); }
+  /* From two files (brfiles.js, 28 Nov 2026): the bank statement and the books from any software, no business needed; also the home page
+     when no business is saved yet (a visitor who keeps books in Tally, Busy or Excel) */
+  function files(focus) {
+    NSB.navMark('files'); var pane = $('[data-pane]'); NSB.modeLine();
+    NSBRFiles.show(pane); if (focus) NSB.focusH2(pane);
+  }
   function show(focus) {
+    if (cur === 'files' && window.NSBRFiles) return Promise.resolve(files(focus));
     NSB.navMark(cur);
     return NSB.load().then(function () {
+      if (cur === 'files' && window.NSBRFiles) return;   /* the visitor went to the file screen while the books were loading */
       var pane = $('[data-pane]');
       NSB.modeLine();
-      if (!NSB.biz()) { pane.innerHTML = NSB.noBiz(); return; }
+      if (!NSB.biz()) { if (window.NSBRFiles && cur === 'home') { files(focus); return; } pane.innerHTML = NSB.noBiz(); return; }
       pane.innerHTML = NSB.bizBar() + (cur === 'saved' ? savedHtml() : homeHtml());
       wire(pane);
       if (focus) NSB.focusH2(pane);
@@ -271,8 +280,9 @@
 
   function init() {
     if (!$('#bankreco')) return;
+    where();
     window.addEventListener('hashchange', route);
-    document.addEventListener('ns-lang', function () { show(); });
+    document.addEventListener('ns-lang', function () { show(); });   /* the file screen keeps its files: NSBRFiles holds them */
     NSStore.ready().then(route).then(function () { NSStore.persist().catch(function () {}); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
