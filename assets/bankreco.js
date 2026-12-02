@@ -12,7 +12,7 @@
   function bankAcct() { var L = NSB.banks ? NSB.banks() : []; if (!L.some(function (x) { return x.k === acct; })) acct = 'bank'; return acct; }
   /* ST = { name, rows, map, header, lines, from, to, bank } (rows kept so the columns can be changed) */
 
-  function where() { var h = location.hash.slice(1); cur = h === 'saved' ? 'saved' : h === 'files' ? 'files' : 'home'; }
+  function where() { var h = location.hash.slice(1); cur = h === 'saved' ? 'saved' : h === 'files' && !document.documentElement.classList.contains('in-app') ? 'files' : 'home'; }   /* inside NSBiz the books are the source: no file screen */
   function route() { where(); show(true); }
   /* From two files (brfiles.js, 28 Nov 2026): the bank statement and the books from any software, no business needed; also the home page
      when no business is saved yet (a visitor who keeps books in Tally, Busy or Excel) */
