@@ -17,7 +17,7 @@
     var n = parseFloat(s);
     return isFinite(n) ? (neg && !/\bcr\.?$/i.test(String(v)) ? -n : n) : 0;
   }
-  function r2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function r2(n) { return Math.round((+n + Number.EPSILON) * 100) / 100; }
   function key(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, ' '); }
   var MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
   function pad(n) { return (n < 10 ? '0' : '') + n; }
