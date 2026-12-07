@@ -232,3 +232,4 @@ body *{visibility:hidden}
 .stsheet .pill{background:none;padding:0}
 .stsheet .sl-led tr.op td{color:#444}
 @media (prefers-reduced-motion:reduce){.g-ar{transition:none}}
+.tbl input.ro-q{width:6.5em;text-align:right;padding:4px 6px;font:inherit;font-variant-numeric:tabular-nums}
