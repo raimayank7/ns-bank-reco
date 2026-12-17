@@ -6,7 +6,7 @@
    narration that runs onto a second line is joined to its row; the heading printed again on later pages is skipped.
    Password-protected statements (most Indian banks) ask for the password; it is used only to open the file and is not kept.
    Scanned (picture) PDFs have no text and cannot be read this way.
-   rows(file, { page(n, total) }) -> Promise of rows; rejects with Error('cancel') when the password box is closed. */
+   rows(file, { page(n, total), lines }) -> Promise of rows (or, with lines: true, the lines of each page for another table reader); rejects with Error('cancel') when the password box is closed. */
 (function () {
   'use strict';
   var PDFJS = '/vendor/pdf.min.js', PDFW = '/vendor/pdf.worker.min.js';
@@ -50,7 +50,7 @@
         return pdf.getPage(n).then(function (p) { return p.getTextContent(); }).then(function (tc) { pages.push(NSBank.pdfLines(tc.items)); return next(); });
       }
       return next();
-    }).then(NSBank.pdfTable);
+    }).then(function (pages) { return o.lines ? pages : NSBank.pdfTable(pages); });   /* o.lines: the lines of each page as they are (party ledger check, ledgertds.js) */
   }
   window.NSBankPdf = { rows: rows };
 })();
