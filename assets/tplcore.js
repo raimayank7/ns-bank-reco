@@ -215,7 +215,10 @@
   /* 1,23,456.50 / Rs 500 / 500 Dr / (500) -> number; Dr / Cr found in the text comes back in .side */
   function amt(s) {
     s = t(s); if (!s) return { v: 0, side: '' };
-    var side = /\bcr\b/i.test(s) ? 'cr' : /\bdr\b/i.test(s) ? 'dr' : '', neg = /^\(.*\)$/.test(s) || /^-/.test(s);
+    var side = /(?<![a-z])cr(?![a-z])/i.test(s) ? 'cr' : /(?<![a-z])dr(?![a-z])/i.test(s) ? 'dr' : '';
+    /* the sign is read after the currency word, Dr / Cr and the "/-" of "Rs 500/-" are taken away */
+    var bare = s.replace(/\/-/g, '').replace(/₹|(?<![a-z])(rs|inr)(?![a-z])\.?/gi, '').replace(/(?<![a-z])(dr|cr)(?![a-z])\.?/gi, '').trim();
+    var neg = /^\(.*\)$/.test(bare) || /^-/.test(bare) || /\d\s*-$/.test(bare);
     var m = s.replace(/,/g, '').match(/\d+(\.\d+)?|\.\d+/), n = m ? parseFloat(m[0]) : 0; if (!isFinite(n)) n = 0;
     return { v: neg ? -n : n, side: side };
   }

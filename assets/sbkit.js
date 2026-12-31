@@ -86,11 +86,11 @@
   }
   function wirePeriod(root, site, again) {
     if (shared(site)) onPer = again;
-    function set(f, to) { if (shared(site)) NS.periodSet(f, to); else try { localStorage.setItem('ns-' + site + '-period', JSON.stringify({ from: f, to: to })); } catch (e) {} again(); }
+    function set(f, to, pre) { if (shared(site)) NS.periodSet(f, to, pre); else try { localStorage.setItem('ns-' + site + '-period', JSON.stringify({ from: f, to: to })); } catch (e) {} again(); }
     var f = $('#sb-from', root), to = $('#sb-to', root), fy = $('[data-sb-fy]', root);
     if (f) f.addEventListener('change', function () { set(f.value, to.value); });
     if (to) to.addEventListener('change', function () { set(f.value, to.value); });
-    if (fy) fy.addEventListener('click', function () { set(fyStart(NS.today()), NS.today()); });
+    if (fy) fy.addEventListener('click', function () { set(fyStart(NS.today()), NS.today(), 'fy'); });
   }
 
   /* one form dialog for the whole site: <dialog id="sb-form"> with a title and a <form> */

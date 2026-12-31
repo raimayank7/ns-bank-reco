@@ -154,6 +154,8 @@
     ST = { name: name, rows: rows, map: S.map || {}, header: S.header == null ? -1 : S.header, lines: S.lines, from: '', to: '', bank: null };
     if (S.lines.length) {
       var ds = S.lines.map(function (l) { return l.date; }).sort();
+      /* a statement printed newest first: turn it round so that the last line of a day is its closing line */
+      if (S.lines[0].date > S.lines[S.lines.length - 1].date) ST.lines = S.lines.slice().reverse().map(function (l, i) { l.i = i; return l; });
       ST.lines.sort(function (a, b) { return a.date.localeCompare(b.date) || a.i - b.i; });
       ST.lines.forEach(function (l, i) { l.i = i; });
       ST.from = ds[0]; ST.to = ds[ds.length - 1]; ST.bank = lastBal(ST.lines);
